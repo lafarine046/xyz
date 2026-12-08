@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BDA Practicals</title><style>
+:root{color-scheme:dark;--bg:#121316;--panel:#1a1d21;--line:#30343a;--text:#e9ecf1;--muted:#aab8c9}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1040px;margin:auto;width:calc(100% - 48px);padding:40px 0 52px}header{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font-size:30px;margin:0;letter-spacing:-.4px}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2px solid #80b9ef;outline-offset:2px}.copy,#copy-all{background:#242a30;border:1px solid #3d454e;border-radius:8px;padding:11px 17px;font-size:15px;font-weight:600;white-space:nowrap;min-width:74px}.copy:hover{background:#313a44}#copy-all{background:#245f9d;border-color:#3979ba;padding:12px 17px}#copy-all:hover{background:#3075b8}#status{color:var(--muted);font-size:14px;min-height:21px;margin:22px 0 28px}h2{font-size:16px;color:var(--muted);font-weight:500;margin:28px 0 8px}.rows{border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}.item+.item{border-top:1px solid var(--line)}.row{display:flex;align-items:center;gap:12px;padding:13px 16px}.program{display:flex;align-items:center;gap:12px;text-align:left;background:none;border:0;padding:8px 0;flex:1;min-width:0}.num{color:#a2b6cc;font-size:14px;font-weight:600;min-width:22px}.name{font-size:17px;overflow-wrap:anywhere}.platform{font-size:13px;color:var(--muted);margin-left:auto;white-space:nowrap}.preview{border-top:1px solid var(--line);background:#15171a;padding:12px 16px}.preview[hidden]{display:none}pre{margin:0;overflow:auto;font:14px/1.55 Consolas,"Courier New",monospace;white-space:pre;tab-size:4}code{font:inherit}p.note{color:var(--muted);font-size:13px;margin:12px 0 0}.copied{color:#a6dfbc;border-color:#548866}@media(max-width:620px){main{width:calc(100% - 24px);padding-top:24px}h1{font-size:24px}.row{padding:10px;gap:8px}.program{gap:8px;flex-wrap:wrap}.platform{font-size:11px;margin-left:30px;flex-basis:100%}.name{font-size:15px}.copy,#copy-all{padding:9px 12px;min-width:62px}}
+</style></head><body><main><header><h1>BDA Practicals</h1><button id="copy-all" type="button">Copy All</button></header><p id="status" role="status" aria-live="polite">19 programs · Click a name to view code</p><section><h2>Practice Questions</h2><div class="rows"><div class="item"><div class="row"><button type="button" class="program" aria-controls="p1" aria-expanded="false"><span class="num">1</span><span class="name">Employee Salary</span><span class="platform">RStudio</span></button><button class="copy" type="button" aria-label="Copy Employee Salary">Copy</button></div><div class="preview" id="p1" hidden><pre tabindex="0"><code>id &lt;- c(101,102,103)
+name &lt;- c(&quot;Rahul&quot;,&quot;Amit&quot;,&quot;Neha&quot;)
+salary &lt;- c(25000,30000,35000)
+employee &lt;- data.frame(id,name,salary)
+print(employee)</code></pre></div></div>
+<div class="item"><div class="row"><button type="button" class="program" aria-controls="p2" aria-expanded="false"><span class="num">2</span><span class="name">Multiples Function</span><span class="platform">RStudio</span></button><button class="copy" type="button" aria-label="Copy Multiples Function">Copy</button></div><div class="preview" id="p2" hidden><pre tabindex="0"><code># Save as multiples.R, then click Source in RStudio.
+multiples &lt;- function(n) {
+    for (i in 1:10) {
+        print(n * i)
+    }
+}
+
+multiples(5)</code></pre><p class="note">Save the script as multiples.R and click Source. Change 5 to any number.</p></div></div>
+<div class="item"><div class="row"><button type="button" class="program" aria-controls="p3" aria-expanded="false"><span class="num">3</span><span class="name">Merge Data Frames</span><span class="platform">RStudio</span></button><button class="copy" type="button" aria-label="Copy Merge Data Frames">Copy</button></div><div class="preview" id="p3" hidden><pre tabindex="0"><code>df1 &lt;- data.frame(rollno=c(1,2,3), name=c(&quot;Rahul&quot;,&quot;Amit&quot;,&quot;Neha&quot;), class=c(&quot;TE&quot;,&quot;TE&quot;,&quot;TE&quot;))
+df2 &lt;- data.frame(rollno=c(1,2,3), subject=c(&quot;BDA&quot;,&quot;CN&quot;,&quot;OS&quot;), marks=c(85,90,95))
+result &lt;- merge(df1, df2, by=&quot;rollno&quot;)
+print(result)</code></pre></div></div>
+<div class="item"><div class="row"><button type="button" class="program" aria-controls="p4" aria-expanded="false"><span class="num">4</span><span class="name">Hive Employee Table</span><span class="platform">Cloudera Terminal</span></button><button class="copy" type="button" aria-label="Copy Hive Employee Table">Copy</button></div><div class="preview" id="p4" hidden><pre tabindex="0"><code>cd /home/cloudera
+cat &gt; employee.txt &lt;&lt;&#x27;EOF&#x27;
+101,Rahul,IT,25000
+102,Amit,HR,30000
+103,Neha,Finance,35000
+104,Priya,IT,40000
+105,Rohan,HR,45000
+EOF
+
+hive -e &quot;
+CREATE DATABASE IF NOT EXISTS company;
+USE company;
+CREATE TABLE IF NOT EXISTS employees (
+    id INT, name STRING, department STRING, salary INT
+)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY &#x27;,&#x27;
+STORED AS TEXTFILE;
+LOAD DATA LOCAL INPATH &#x27;/home/cloudera/employee.txt&#x27;
+OVERWRITE INTO TABLE employees;
+SELECT * FROM employees;
+&quot;</code></pre><p class="note">Paste into the normal Cloudera terminal. hive -e executes the HiveQL directly.</p></div></div>
+<div class="item"><div class="row"><button type="button" class="program" aria-controls="p5" aria-expanded="false"><span class="num">5</span><span class="name">Hive Partition AUS</span><span class="platform">Cloudera Terminal</span></button><button class="copy" type="button" aria-label="Copy Hive Partition AUS">Copy</button></div><div class="preview" id="p5" hidden><pre tabindex="0"><code>hive -e &quot;
+CREATE DATABASE IF NOT EXISTS company;
+USE company;
+CREATE TABLE IF NOT EXISTS employee_partition (
+    id INT, name STRING, salary INT
+)
+PARTITIONED BY (country STRING)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY &#x27;,&#x27;
+STORED AS TEXTFILE;
+ALTER TABLE employee_partition
+ADD IF NOT EXISTS PARTITION (country=&#x27;AUS&#x27;);
+SHOW PARTITIONS employee_partition;
+&quot;</code></pre><p class="note">The requested partition is created and displayed; loading records is not required.</p></div></div>
+<div class="item"><div class="row"><button type="button" class="program" aria-controls="p6" aria-expanded="false"><span class="num">6</span><span class="name">Hadoop Commands</span><span class="platform">Cloudera Terminal</span></button><button class="copy" type="button" aria-label="Copy Hadoop Commands">Copy</button></div><div class="preview" id="p6" hidden><pre tabindex="0"><code>cd /home/cloudera
+echo &quot;Hello Hadoop&quot; &gt; sample.txt
+hdfs dfs -mkdir -p /user/cloudera/Data
+hdfs dfs -mkdir -p /user/cloudera/DataBackup
+hdfs dfs -put sample.txt /user/cloudera/Data/  # Upload
+hdfs dfs -ls /user/cloudera/Data/              # List
+hdfs dfs -cat /user/cloudera/Data/sample.txt   # Read
+hdfs dfs -cp /user/cloudera/Data/sample.txt /user/cloudera/DataBackup/  # Copy
+hdfs dfs -mv /user/cloudera/Data/sample.txt /user/cloudera/Data/new.txt # Rename
+hdfs dfs -du -h /user/cloudera/Data/          # Size
+hdfs dfs -df -h /                            # Disk space
+hdfs dfs -get /user/cloudera/Data/new.txt downloaded.txt # Download
+hdfs dfs -chmod 755 /user/cloudera/Data/new.txt # Permissions
+hdfs dfs -rm /user/cloudera/Data/new.txt      # Delete file
+hdfs dfs -rmdir /user/cloudera/Data            # Delete empty directory
+hdfs dfs -rm -r /user/cloudera/DataBackup      # Delete backup</code></pre><p class="note">Run in a fresh practice environment. Removal commands delete the sample HDFS files.</p></div></div>
+<div class="item"><div class="row"><button type="button" class="program" aria-controls="p7" aria-expanded="false"><span class="num">7</span><span class="name">MongoDB Insert Post</span><span class="platform">MongoDB Shell</span></button><button class="copy" type="button" aria-label="Copy MongoDB Insert Post">Copy</button></div><div class="preview" id="p7" hidden><pre tabindex="0"><code>use socialmedia
+
+db.createCollection(&quot;posts&quot;)
+db.posts.insertOne({
+    post_id: 101,
+    username: &quot;Rahul&quot;,
+    content: &quot;Hello everyone!&quot;,
+    likes: 10,
+    comments: [&quot;Nice post!&quot;, &quot;Amazing!&quot;]
+})
+db.posts.find().pretty()</code></pre><p class="note">Run in MongoDB Compass Shell, not in Cloudera.</p></div></div>
+<div class="item"><div class="row"><button type="button" class="program" aria-controls="p8" aria-expanded="false"><span class="num">8</span><span class="name">MongoDB Update Post</span><span class="platform">MongoDB Shell</span></button><button class="copy" type="button" aria-label="Copy MongoDB Update Post">Copy</button></div><div class="preview" id="p8" hidden><pre tabindex="0"><code>use socialmedia_update
+
+db.createCollection(&quot;posts&quot;)
+db.posts.insertOne({
+    post_id: 101,
+    username: &quot;Rahul&quot;,
+    content: &quot;Hello everyone!&quot;,
+    likes: 10,
+    comments: [&quot;Nice post!&quot;, &quot;Amazing!&quot;]
+})
+db.posts.find({post_id: 101}).pretty()
+
+db.posts.updateOne(
+    {post_id: 101},
+    {$set: {content: &quot;Welcome to my profile!&quot;, likes: 50}}
+)
+db.posts.find({post_id: 101}).pretty()</code></pre><p class="note">Separate database so Question 7 and Question 8 can be performed independently. Use a fresh collection.</p></div></div>
+<div class="item"><div class="row"><button type="button" class="program" aria-controls="p9" aria-expanded="false"><span class="num">9</span><span class="name">FM Algorithm</span><span class="platform">Python / Jupyter</span></button><button class="copy" type="button" aria-label="Copy FM Algorithm">Copy</button></div><div class="preview" id="p9" hidden><pre tabindex="0"><code>data = list(map(int, input(&quot;Enter elements: &quot;).split()))
+R = 0
+for x in data:
+    h = hash(x)
+    binary = bin(abs(h))[2:]
+    zeros = len(binary) - len(binary.rstrip(&#x27;0&#x27;)) if h != 0 else 0
+    R = max(R, zeros)
+    print(x, h, binary, zeros)
+print(&quot;Maximum trailing zeros:&quot;, R)
+print(&quot;Estimated count:&quot;, 2 ** R if data else 0)
+print(&quot;Actual count:&quot;, len(set(data)))</code></pre><p class="note">Classroom 2^R estimate. Python integer hash is not uniform; if a hash formula is provided, replace hash(x) with it.</p></div></div>
+<div class="item"><div class="row"><button type="button" class="program" aria-controls="p10" aria-expanded="false"><span class="num">10</span><span class="name">Bloom Filter</span><span class="platform">Python / Jupyter</span></button><button class="copy" type="button" aria-label="Copy Bloom Filter">Copy</button></div><div class="preview" id="p10" hidden><pre tabindex="0"><code>size = 50
+bits = [0] * size
+
+def hashes(x):
+    return [hash((x, i)) % size for i in range(3)]
+
+data = input(&quot;Enter elements: &quot;).split()
+for x in data:
+    for h in hashes(x):
+        bits[h] = 1
+print(&quot;Bit array:&quot;, bits)
+search = input(&quot;Enter elements to search: &quot;).split()
+for x in search:
+    if all(bits[h] == 1 for h in hashes(x)):
+        print(x, &quot;: Possibly present&quot;)
+    else:
+        print(x, &quot;: Definitely not present&quot;)</code></pre><p class="note">A positive result is possible membership, not proof. Negative results are definite.</p></div></div>
+<div class="item"><div class="row"><button type="button" class="program" aria-controls="p11" aria-expanded="false"><span class="num">11</span><span class="name">MapReduce Word Count</span><span class="platform">Cloudera Terminal</span></button><button class="copy" type="button" aria-label="Copy MapReduce Word Count">Copy</button></div><div class="preview" id="p11" hidden><pre tabindex="0"><code>cd /home/cloudera
+cat &gt; WordCount.java &lt;&lt;&#x27;EOF&#x27;
+package wc;
+
+import java.io.IOException;
+import org.apache.hadoop.conf.Configuration;
+import org.apache.hadoop.fs.Path;
+import org.apache.hadoop.io.IntWritable;
+import org.apache.hadoop.io.LongWritable;
+import org.apache.hadoop.io.Text;
+import org.apache.hadoop.mapreduce.Job;
+import org.apache.hadoop.mapreduce.Mapper;
+import org.apache.hadoop.mapreduce.Reducer;
+import org.apache.hadoop.mapreduce.lib.input.FileInputFormat;
+import org.apache.hadoop.mapreduce.lib.output.FileOutputFormat;
+
+public class WordCount {
+    public static class Map extends Mapper&lt;LongWritable, Text, Text, IntWritable&gt; {
+        private static final IntWritable one = new IntWritable(1);
+        public void map(LongWritable key, Text value, Context context)
+                throws IOException, InterruptedException {
+            for (String w : value.toString().split(&quot;\\s+&quot;)) {
+                if (!w.isEmpty()) context.write(new Text(w), one);
+            }
+        }
+    }
+    public static class Reduce extends Reducer&lt;Text, IntWritable, Text, IntWritable&gt; {
+        public void reduce(Text key, Iterable&lt;IntWritable&gt; values, Context context)
+                throws IOException, InterruptedException {
+            int sum = 0;
+            for (IntWritable v : values) sum += v.get();
+            context.write(key, new IntWritable(sum));
+        }
+    }
+    public static void main(String[] args) throws Exception {
+        Job job = Job.getInstance(new Configuration(), &quot;Word Count&quot;);
+        job.setJarByClass(WordCount.class);
+        job.setMapperClass(Map.class);
+        job.setReducerClass(Reduce.class);
+        job.setOutputKeyClass(Text.class);
+        job.setOutputValueClass(IntWritable.class);
+        FileInputFormat.addInputPath(job, new Path(args[0]));
+        FileOutputFormat.setOutputPath(job, new Path(args[1]));
+        System.exit(job.waitForCompletion(true) ? 0 : 1);
+    }
+}
+EOF
+
+# Compile and create JAR
+javac -cp &quot;$(hadoop classpath)&quot; -d . WordCount.java
+jar cf wordcount.jar wc/*.class
+
+# Input file and Hadoop job
+printf &#x27;hello hadoop hello\nhadoop world\n&#x27; &gt; words.txt
+hdfs dfs -put words.txt /user/cloudera/words.txt
+hadoop jar wordcount.jar wc.WordCount /user/cloudera/words.txt /user/cloudera/wordoutput
+hdfs dfs -cat /user/cloudera/wordoutput/part-r-*</code></pre><p class="note">Paste into Cloudera terminal. Requires JDK and Hadoop. Use fresh HDFS input/output paths (output directory must not exist). Expected counts: hadoop 2, hello 2, world 1.</p></div></div>
+<div class="item"><div class="row"><button type="button" class="program" aria-controls="p12" aria-expanded="false"><span class="num">12</span><span class="name">Employee Data Frame</span><span class="platform">RStudio</span></button><button class="copy" type="button" aria-label="Copy Employee Data Frame">Copy</button></div><div class="preview" id="p12" hidden><pre tabindex="0"><code>id &lt;- c(101,102,103,104,105)
+name &lt;- c(&quot;Rahul&quot;,&quot;Amit&quot;,&quot;Neha&quot;,&quot;Priya&quot;,&quot;Rohan&quot;)
+age &lt;- c(25,28,30,26,29)
+salary &lt;- c(25000,30000,35000,40000,45000)
+employee &lt;- data.frame(id,name,age,salary)
+print(employee)</code></pre></div></div>
+<div class="item"><div class="row"><button type="button" class="program" aria-controls="p13" aria-expanded="false"><span class="num">13</span><span class="name">Heterogeneous List</span><span class="platform">RStudio</span></button><button class="copy" type="button" aria-label="Copy Heterogeneous List">Copy</button></div><div class="preview" id="p13" hidden><pre tabindex="0"><code>name &lt;- c(&quot;Rahul&quot;,&quot;Amit&quot;,&quot;Neha&quot;)
+marks &lt;- c(10,20,30)
+status &lt;- c(TRUE,FALSE,TRUE)
+result &lt;- list(name,marks,status)
+print(result)</code></pre></div></div>
+<div class="item"><div class="row"><button type="button" class="program" aria-controls="p14" aria-expanded="false"><span class="num">14</span><span class="name">Bell Curve</span><span class="platform">RStudio</span></button><button class="copy" type="button" aria-label="Copy Bell Curve">Copy</button></div><div class="preview" id="p14" hidden><pre tabindex="0"><code>x &lt;- rnorm(1000, mean=0, sd=1)
+plot(density(x), main=&quot;Bell Curve&quot;, xlab=&quot;Values&quot;, ylab=&quot;Density&quot;, col=&quot;blue&quot;, lwd=2)</code></pre></div></div>
+<div class="item"><div class="row"><button type="button" class="program" aria-controls="p15" aria-expanded="false"><span class="num">15</span><span class="name">Bar Plot</span><span class="platform">RStudio</span></button><button class="copy" type="button" aria-label="Copy Bar Plot">Copy</button></div><div class="preview" id="p15" hidden><pre tabindex="0"><code>subjects &lt;- c(&quot;BDA&quot;,&quot;CN&quot;,&quot;OS&quot;,&quot;DBMS&quot;,&quot;Maths&quot;)
+marks &lt;- c(85,70,90,75,95)
+barplot(marks, names.arg=subjects, main=&quot;Subject Marks&quot;, xlab=&quot;Subjects&quot;, ylab=&quot;Marks&quot;, col=&quot;skyblue&quot;, ylim=c(0,100))</code></pre></div></div>
+<div class="item"><div class="row"><button type="button" class="program" aria-controls="p16" aria-expanded="false"><span class="num">16</span><span class="name">Matrices</span><span class="platform">RStudio</span></button><button class="copy" type="button" aria-label="Copy Matrices">Copy</button></div><div class="preview" id="p16" hidden><pre tabindex="0"><code># 5 x 4 matrix
+m1 &lt;- matrix(1:20, nrow=5, ncol=4)
+print(m1)
+# 3 x 3, fill by rows
+m2 &lt;- matrix(1:9, nrow=3, ncol=3, byrow=TRUE,
+             dimnames=list(c(&quot;R1&quot;,&quot;R2&quot;,&quot;R3&quot;),c(&quot;C1&quot;,&quot;C2&quot;,&quot;C3&quot;)))
+print(m2)
+# 2 x 2, fill by columns
+m3 &lt;- matrix(1:4, nrow=2, ncol=2, byrow=FALSE,
+             dimnames=list(c(&quot;R1&quot;,&quot;R2&quot;),c(&quot;C1&quot;,&quot;C2&quot;)))
+print(m3)</code></pre></div></div>
+<div class="item"><div class="row"><button type="button" class="program" aria-controls="p17" aria-expanded="false"><span class="num">17</span><span class="name">Sequence, Mean, Sum</span><span class="platform">RStudio</span></button><button class="copy" type="button" aria-label="Copy Sequence, Mean, Sum">Copy</button></div><div class="preview" id="p17" hidden><pre tabindex="0"><code>x &lt;- seq(20,50)
+print(x)
+y &lt;- seq(20,60)
+print(mean(y))
+z &lt;- seq(51,91)
+print(sum(z))</code></pre></div></div>
+</div></section><section><h2>Extra Questions</h2><div class="rows"><div class="item"><div class="row"><button type="button" class="program" aria-controls="p18" aria-expanded="false"><span class="num">18</span><span class="name">Hospital Hadoop</span><span class="platform">Cloudera Terminal</span></button><button class="copy" type="button" aria-label="Copy Hospital Hadoop">Copy</button></div><div class="preview" id="p18" hidden><pre tabindex="0"><code>cd /home/cloudera
+# Nano method (optional): run nano hospital.txt separately,
+# type the five patient records below, Ctrl+O, Enter, Ctrl+X.
+# Or paste this block to create the same file automatically.
+cat &gt; hospital.txt &lt;&lt;&#x27;EOF&#x27;
+101,Rahul,25,Fever
+102,Amit,30,Diabetes
+103,Neha,28,Cold
+104,Priya,35,Malaria
+105,Rohan,40,Asthma
+EOF
+
+cat hospital.txt                                      # Local file contents
+hdfs dfs -mkdir -p /user/cloudera/Hospital             # Create directory
+hdfs dfs -mkdir -p /user/cloudera/Backup               # Create backup directory
+hdfs dfs -put hospital.txt /user/cloudera/Hospital/    # Upload
+hdfs dfs -ls /user/cloudera/                          # List directories
+hdfs dfs -ls /user/cloudera/Hospital/                 # List files
+hdfs dfs -cat /user/cloudera/Hospital/hospital.txt    # Display contents
+hdfs dfs -cp /user/cloudera/Hospital/hospital.txt /user/cloudera/Backup/ # Copy
+hdfs dfs -mv /user/cloudera/Hospital/hospital.txt /user/cloudera/Hospital/patient.txt # Rename
+hdfs dfs -mv /user/cloudera/Hospital/patient.txt /user/cloudera/Backup/ # Move
+hdfs dfs -ls /user/cloudera/Backup/                   # Verify backup
+hdfs dfs -du -h /user/cloudera/Backup/                # Size
+hdfs dfs -df -h /                                    # Disk space
+hdfs dfs -count /user/cloudera/Backup/                # Count
+hdfs dfs -get /user/cloudera/Backup/hospital.txt downloaded.txt # Download
+hdfs dfs -copyFromLocal hospital.txt /user/cloudera/Hospital/  # Upload again
+hdfs dfs -copyToLocal /user/cloudera/Hospital/hospital.txt copied.txt # Download
+hdfs dfs -chmod 755 /user/cloudera/Hospital/hospital.txt # Permissions
+hdfs dfs -touchz /user/cloudera/Hospital/empty.txt     # Empty file
+
+# Remove sample files/directories last
+hdfs dfs -rm /user/cloudera/Hospital/hospital.txt       # Remove file
+hdfs dfs -rm /user/cloudera/Hospital/empty.txt          # Remove empty file
+hdfs dfs -rmdir /user/cloudera/Hospital                # Remove empty directory
+hdfs dfs -rm -r /user/cloudera/Backup                  # Remove backup and contents</code></pre><p class="note">One block for the entire Hospital question. To use Nano instead, create the file manually first, then run the commands from cat hospital.txt onward. Use fresh sample paths; the last commands delete them.</p></div></div>
+<div class="item"><div class="row"><button type="button" class="program" aria-controls="p19" aria-expanded="false"><span class="num">19</span><span class="name">Histogram</span><span class="platform">RStudio</span></button><button class="copy" type="button" aria-label="Copy Histogram">Copy</button></div><div class="preview" id="p19" hidden><pre tabindex="0"><code>x &lt;- c(20, 25, 30, 35, 40, 45, 50)
+hist(x, main = &quot;Histogram&quot;, xlab = &quot;Values&quot;, col = &quot;skyblue&quot;)</code></pre></div></div>
+</div></section></main><script>
+const items = [...document.querySelectorAll('.item')];
+const status = document.getElementById('status');
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try { await navigator.clipboard.writeText(text); return true; } catch(e) {}
+  }
+  const area = document.createElement('textarea');
+  area.value = text;
+  area.style.cssText = 'position:fixed;left:-9999px;top:0';
+  document.body.appendChild(area);
+  const active = document.activeElement;
+  area.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch(e) {}
+  area.remove();
+  if (active) active.focus();
+  return ok;
+}
+function flash(button, message, ok) {
+  status.textContent = message;
+  button.textContent = ok ? 'Copied!' : 'Retry';
+  button.classList.toggle('copied', ok);
+  clearTimeout(button._timer);
+  button._timer = setTimeout(() => {
+    button.textContent = button.id === 'copy-all' ? 'Copy All' : 'Copy';
+    button.classList.remove('copied');
+  }, 1300);
+}
+items.forEach(item => {
+  const name = item.querySelector('.name').textContent;
+  const button = item.querySelector('.copy');
+  const program = item.querySelector('.program');
+  const preview = item.querySelector('.preview');
+  program.addEventListener('click', () => {
+    preview.hidden = !preview.hidden;
+    program.setAttribute('aria-expanded', String(!preview.hidden));
+  });
+  button.addEventListener('click', async () => {
+    const ok = await copyText(item.querySelector('code').textContent);
+    flash(button, ok ? 'Copied: ' + name : 'Copy failed. Click the name to select code manually.', ok);
+    if (!ok) { preview.hidden = false; program.setAttribute('aria-expanded', 'true'); }
+  });
+});
+document.getElementById('copy-all').addEventListener('click', async function() {
+  const text = items.map(item => item.querySelector('.num').textContent + '. ' + item.querySelector('.name').textContent + ' (' + item.querySelector('.platform').textContent + ')\n' + item.querySelector('code').textContent).join('\n\n----------------------------------------\n\n');
+  const ok = await copyText(text);
+  flash(this, ok ? 'Copied: all 19 programs (reference)' : 'Copy failed. Try individual programs.', ok);
+});
+</script></body></html>
